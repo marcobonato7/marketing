@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Find your first fix | MSB Media</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tap through a few quick questions and MSB Media will look at your business and send you the first thing to fix.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070d20'/%3E%3Cpath fill='%2313a8d6' d='M32 9 50 32H39v23H25V32H14z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#070d20">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+:root{--navy:#070d20;--blue:#13a8d6;--soft:#c9d5ec}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color-scheme:dark;background:radial-gradient(110% 70% at 80% 0,#16336b 0,#0b1836 48%,var(--navy) 85%) no-repeat var(--navy);color:#fff;font:400 17px/1.55 Montserrat,"Helvetica Neue",Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(20px,calc((100vw - 640px)/2))}
+header a{color:#fff;display:block}header svg{width:86px;height:42px;display:block}
+#count{font-size:15px;font-weight:500;color:var(--soft)}
+.bar{height:6px;background:#22315a}.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .4s cubic-bezier(.16,.8,.24,1)}
+main{flex:1;width:100%;max-width:680px;margin:auto;padding:32px 20px 28px;display:flex;flex-direction:column}
+form{flex:1;display:flex;flex-direction:column}
+fieldset{border:0;margin:0;padding:0;animation:in .35s cubic-bezier(.16,.8,.24,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+legend,h1{font:500 clamp(31px,7.4vw,46px)/1.1 "Bodoni Moda","Bodoni MT",Didot,Georgia,serif;letter-spacing:-.01em;padding:0;margin:0;text-wrap:balance;outline:0}
+.hint{margin:12px 0 24px;color:var(--soft)}
+.opts{display:grid;gap:10px}
+.opts label{position:relative;display:block}.opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opts span{display:flex;align-items:center;min-height:56px;padding:12px 18px;border:2px solid #46557a;border-radius:10px;background:#0d1a3acc;font-weight:500;transition:background .15s,border-color .15s}
+.opts input:hover+span{border-color:#8fa0c8}
+.opts input:checked+span{background:var(--blue);border-color:var(--blue);color:#04101f;font-weight:600}
+.opts input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+@media(min-width:560px){.opts.two{grid-template-columns:1fr 1fr}}
+.f{display:block;font-weight:600;margin:20px 0 8px}.f small{font-weight:400;font-size:15px;color:var(--soft)}
+input.t,textarea{width:100%;min-height:54px;padding:13px 15px;border:2px solid #7d8db5;border-radius:10px;background:#fff;color:#0a1228;font:inherit;color-scheme:light}
+textarea{resize:vertical;min-height:92px}
+input.t:focus-visible,textarea:focus-visible{outline:3px solid #5fd0f0;outline-offset:2px}
+html{scroll-padding-bottom:130px}
+.nav{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding:24px 0 max(12px,env(safe-area-inset-bottom));background:linear-gradient(#070d2000,var(--navy) 34%)}
+button,.btn{min-height:54px;padding:13px 26px;border-radius:10px;border:2px solid transparent;font:600 17px/1.2 Montserrat,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.go{flex:1;background:var(--blue);color:#04101f}.go:hover{background:#5fd0f0}.go.skip{background:var(--navy);border-color:#46557a;color:#fff}.go:disabled{opacity:.6;cursor:default}
+.ghost{background:var(--navy);border-color:#46557a;color:#fff}.ghost:hover{border-color:#8fa0c8}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#err{color:#ffc2b8;font-weight:600;margin:0;flex:1 0 100%}#err:empty{display:none}
+.fine{font-size:14px;color:var(--soft);margin:22px 0 0}
+.hp{position:absolute;left:-9999px}
+#done p{color:var(--soft);font-size:18px;max-width:46ch}#done .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}#done .row>*{flex:1 1 220px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="msb" viewBox="20 20 1070 525"><path fill="currentColor" fill-rule="evenodd" d="M778.5 154L777.5 155L777.5 163.5L778.5 164.5L821 165L822.5 166.5L823 518L822.5 520L821 521L779 521L778 522L778 531.5L779 532.5L946 532.5L968 531.5L984.5 529.5L1006.5 524.5L1021 519L1032 513.5L1040.5 508L1053 497.5L1060.5 489L1069.5 474.5L1075.5 459.5L1077.5 451.5L1079.5 437.5L1079.5 417L1077.5 404.5L1074.5 394L1070.5 385L1064.5 375L1050.5 360L1042.5 354L1028.5 346.5L1011 340L995 336L992 336L984 334L979.5 334L976 332.5L977.5 331.5L985 330.5L1002.5 325.5L1012.5 321.5L1024 315.5L1030 311.5L1039.5 303.5L1046.5 295.5L1051.5 288L1058.5 272.5L1061.5 261L1062.5 253.5L1062.5 234L1060.5 222L1056.5 209.5L1051.5 199.5L1047.5 193.5L1042.5 187.5L1034.5 180L1020 170.5L1008 165L996 161L972.5 156L949 154ZM876 339.5L940 339.5L951 340.5L966.5 343.5L982.5 349.5L992.5 355.5L1004.5 366.5L1010 374L1017 388L1019 396L1020 397.5L1022 409L1023 428.5L1022 441.5L1020 453L1017 464L1014 471.5L1009 481.5L1004 489L992 501.5L983 508L975.5 512L963 517L949.5 520L940.5 521L875.5 521L874 519.5L874.5 341ZM875 165L919 164.5L941 165.5L952 167.5L953.5 168.5L962 170.5L974.5 176.5L986 185L996 196L1004 211L1008 224.5L1010 241.5L1009 263L1006 277L998.5 294.5L990 306L982.5 313L975 318L962 324L955.5 326L944.5 328L876 328.5L874.5 327L874 166.5ZM735 150.5L724.5 151L709 170L701 178.5L700 178.5L691.5 171L679 163L661 155L647 151L635.5 149L621.5 148L601 149L589 151L577.5 154L566.5 158L557 162.5L544.5 170L531 181.5L524.5 189L518 198.5L512 211L507 228.5L506 236.5L506 255L508 267.5L511 277.5L516 289L525 303L532 311L541.5 319.5L563.5 334.5L595 350.5L638.5 369L665 382L678.5 390L689 397.5L701 409L705 414L710 422.5L714 433L716 442L716.5 455.5L716 463L714 472.5L711 481.5L707 489.5L700.5 498.5L692 507L684.5 512.5L674.5 518L667 521L659 523L657.5 524L647.5 526L643 526L640 527L615.5 527L611.5 526L607 526L585.5 521L574 516.5L560 509L547 499L533.5 484.5L523.5 469L514.5 448.5L509.5 429.5L499.5 429L498.5 430L498.5 535L499.5 536L510 535.5L532 507.5L534.5 505L536 505L547.5 514.5L560 522.5L577.5 530.5L590.5 534.5L605.5 537.5L622 539L647.5 538.5L661.5 536.5L674.5 533.5L686 529.5L697 524.5L710.5 516.5L720 509L730.5 498.5L741.5 483L748.5 468L753.5 449.5L755 436.5L754.5 415.5L751.5 400L747.5 388L740.5 374L733.5 364L726.5 356L716 346.5L707.5 340L692.5 330.5L662.5 315.5L603.5 290L583 279L572.5 272L558.5 259L554.5 253.5L548.5 240.5L546 226L546.5 213.5L548.5 204.5L551.5 197L559.5 184.5L571.5 173.5L584.5 166.5L592.5 163.5L601 161.5L612.5 160L635 160.5L649.5 163.5L665.5 169.5L682 179.5L691.5 187.5L702 199.5L713 217.5L721 237L725 254L726 255L735 255L736 254L736 151.5ZM376 139L354 195L346 217.5L341 229L341 230.5L335 244.5L328 264.5L313 302L313 303.5L277 396L277 397.5L254 455.5L253 460L251.5 462L249.5 460.5L128.5 155L127.5 154L30.5 154.5L30 163.5L31 164.5L69.5 165L71 166.5L71 519.5L69.5 521L31 521.5L30 522.5L30 531.5L31 532.5L123.5 532.5L124.5 531.5L124.5 522.5L123.5 521.5L84.5 521L83 519.5L82.5 179.5L83.5 178.5L84.5 179L89 190L89 191.5L96 208L116 261L186 437.5L186 439L223 533.5L225 535.5L236.5 535.5L238.5 532.5L239.5 528.5L246.5 512L250.5 500L286.5 407.5L286.5 406L304.5 361L304.5 359.5L324.5 309L330.5 291.5L376.5 172Z"/><path fill="#13a8d6" d="M403 27 462 104H429V521H468V532H334V521H377V104H344Z"/></symbol></svg>
+<header><a href="/" aria-label="MSB Media home"><svg aria-hidden="true"><use href="#msb"/></svg></a><div id="count" aria-live="polite"></div></header>
+<div class="bar" aria-hidden="true"><i id="fill"></i></div>
+<main>
+<form id="f" novalidate><div id="steps"></div>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input name="website2" tabindex="-1" autocomplete="off"></label></div>
+<div class="nav"><p id="err" role="alert"></p><button type="button" class="ghost" id="back">Back</button><button type="submit" class="go" id="next">Next</button></div></form>
+<section id="done" hidden><h1 tabindex="-1" id="dh">Got it. Thank you.</h1><p id="dp"></p><p>Want to add anything? Paste your answers into our Instagram chat and keep talking there.</p><div class="row"><button type="button" class="go" id="copy">Copy my answers</button><a class="btn ghost" href="https://www.instagram.com/msbmedia.bc/">Back to Instagram</a></div><p id="said" role="status"></p></section>
+<noscript><p>This page needs JavaScript. You can also just reply to our Instagram message at @msbmedia.bc.</p></noscript>
+</main>
+<script>{
+const $=s=>document.querySelector(s);
+const Q=[
+{k:'type',q:'What kind of business do you run?',o:['Trades or construction','Snow, landscaping or cleaning','Shop or online store','Restaurant or café','Health, beauty or fitness','Property or strata','Something else']},
+{k:'goals',q:'What would help you most right now?',h:'Pick as many as you like.',m:1,o:['More calls and customers','A new or better website','Better social media','An online store','An app to replace paper or texts','Not sure yet']},
+{k:'found',q:'How do people find you today?',h:'Pick as many as you like.',m:1,o:['Word of mouth','Google','Instagram or Facebook','Paid ads','Driving or walking by','Not sure']},
+{k:'blockers',q:'What’s getting in the way?',h:'Pick anything that sounds like you.',m:1,o:['We don’t show up online','Our website is old or missing','No time to post','We miss calls or messages','Too much paperwork or texting','People ask but don’t book'],t:['blockers_note','Anything else bugging you?','One line is plenty']},
+{k:'timing',q:'When do you want this sorted?',o:['As soon as possible','In the next month','In a few months','Just looking for now']},
+{k:'budget',q:'What could you spend to fix it?',h:'A rough idea helps us suggest something that fits. It’s not a commitment.',o:['Under $500','$500 to $1,500','$1,500 to $5,000','More than $5,000','Not sure yet']},
+{k:'who',q:'Who are we looking up?',fields:[['business','Business name','','organization',1],['town','Town or city','','address-level2'],['link','Website or page link','optional','url'],['name','Your first name','optional','given-name']]},
+{k:'reply',q:'Where should we send your first fix?',o:['Instagram','Text','Email','Phone call'],reach:1}];
+const L={Instagram:['Your Instagram name','username','@yourbusiness','text'],Text:['Your mobile number','tel','','tel'],Email:['Your email','email','','email'],'Phone call':['Your phone number','tel','','tel']};
+const A={};let i=0,busy=false;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const val=k=>esc(A[k]||'');
+function draw(focus){const q=Q[i];$('#err').textContent='';
+let b=q.h?`<p class="hint" id="hint">${q.h}</p>`:'<p class="hint"></p>';
+if(q.o)b+=`<div class="opts${q.o.length>4?' two':''}">${q.o.map((o,n)=>`<label><input type="${q.m?'checkbox':'radio'}" name="${q.k}" value="${esc(o)}" id="o${n}"${(q.m?(A[q.k]||[]).includes(o):A[q.k]===o)?' checked':''}><span>${o}</span></label>`).join('')}</div>`;
+if(q.t)b+=`<label class="f" for="x">${q.t[1]} <small>optional</small></label><textarea id="x" name="${q.t[0]}" maxlength="500" placeholder="${q.t[2]}">${val(q.t[0])}</textarea>`;
+if(q.fields)b+=q.fields.map(([k,l,s,a])=>`<label class="f" for="${k}">${l}${s?` <small>${s}</small>`:''}</label><input class="t" id="${k}" name="${k}" maxlength="${k==='link'?200:80}" autocomplete="${a}"${k==='link'?' inputmode="url" autocapitalize="none"':''} value="${val(k)}">`).join('');
+if(q.reach)b+='<div id="reach"></div><p class="fine">We only use your answers to look at your business and write back to you. Want them deleted? Message @msbmedia.bc.</p>';
+$('#steps').innerHTML=`<fieldset${q.h?' aria-describedby="hint"':''}><legend tabindex="-1">${q.q}</legend>${b}</fieldset>`;
+if(q.reach)reach();
+$('#count').textContent=`${i+1} of ${Q.length}`;$('#fill').style.width=(i/Q.length*100)+'%';
+$('#back').hidden=!i;label();if(focus){$('legend').focus({preventScroll:true});scrollTo(0,0)}}
+function label(){const q=Q[i],n=$('#next');n.textContent=busy?'Sending…':i===Q.length-1?'Send my answers':(q.o&&!(q.m?(A[q.k]||[]).length:A[q.k]))?'Skip':'Next';n.classList.toggle('skip',n.textContent==='Skip')}
+function reach(){const w=A.reply,r=$('#reach');if(!w){r.innerHTML='';return}const [l,a,p,t]=L[w];r.innerHTML=`<label class="f" for="contact">${l}</label><input class="t" id="contact" name="contact" type="${t}" maxlength="120" autocomplete="${a}" autocapitalize="none" placeholder="${p}" value="${val('contact')}">`}
+function save(){const q=Q[i];if(q.o){const c=[...document.querySelectorAll(`[name="${q.k}"]:checked`)].map(x=>x.value);A[q.k]=q.m?c:(c[0]||'')}
+document.querySelectorAll('#steps .t,#steps textarea').forEach(e=>A[e.name]=e.value.trim())}
+$('#steps').addEventListener('change',e=>{const q=Q[i],was=A.reply;save();if(q.reach&&e.target.name==='reply'){if(was!==A.reply)A.contact='';reach();$('#contact').focus()}$('#err').textContent='';label()});
+$('#steps').addEventListener('input',()=>$('#err').textContent='');
+let tapped=0;addEventListener('pointerdown',()=>tapped=Date.now());
+$('#steps').addEventListener('click',e=>{const q=Q[i];if(e.target.type==='radio'&&!q.reach&&e.detail>0&&Date.now()-tapped<900){save();const at=i;setTimeout(()=>{if(i===at){i++;draw(1)}},260)}});
+const bad=(m,s)=>{$('#err').textContent=m;$(s)?.focus()};
+$('#back').onclick=()=>{save();if(i){i--;draw(1)}};
+const rows=()=>[['Business',A.business],['Town',A.town],['Type',A.type],['Wants',(A.goals||[]).join(', ')],['Found by',(A.found||[]).join(', ')],['In the way',[...(A.blockers||[]),A.blockers_note].filter(Boolean).join(', ')],['Timing',A.timing],['Budget',A.budget],['Link',A.link],['Name',A.name]].filter(r=>r[1]).map(r=>r.join(': ')).join('\n');
+$('#f').onsubmit=async e=>{e.preventDefault();if(busy)return;save();const q=Q[i];
+if(q.fields&&!A.business)return bad('Please add your business name so we know who to look up.','#business');
+if(!q.reach){i++;draw(1);return}
+if(!A.reply)return bad('Pick how you’d like to hear back.','#o0');
+if(!A.contact)return bad('Please fill this in so we can write back.','#contact');
+if(A.reply==='Email'&&!/^\S+@\S+\.\S+$/.test(A.contact))return bad('That email doesn’t look right. Check it and try again.','#contact');
+if(/Text|call/.test(A.reply)&&A.contact.replace(/\D/g,'').length<10)return bad('Please add the full number, with area code.','#contact');
+busy=true;$('#next').disabled=true;label();$('#err').textContent='';
+try{const r=await fetch('/grow-api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...A,website2:$('[name=website2]').value})});if(!r.ok)throw 0;
+$('#f').hidden=true;$('#done').hidden=false;$('#fill').style.width='100%';$('#count').textContent='Done';$('#dp').textContent=`We’ll look up ${A.business} the way a customer would, then send you the first thing we’d fix.`;$('#dh').focus();scrollTo(0,0)}
+catch{bad('That didn’t send. Check your connection and try again, or reply to us on Instagram.')}
+finally{busy=false;$('#next').disabled=false;label()}};
+$('#copy').onclick=async()=>{const t='GROW answers\n'+rows();try{await navigator.clipboard.writeText(t);$('#said').textContent='Copied. Paste it into our Instagram chat.'}catch{$('#said').textContent='Your browser blocked copying. Your answers did reach us, so you’re all set.'}};
+draw();
+}</script>
+</body></html>
